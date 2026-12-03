@@ -1,8 +1,8 @@
 # Data Project 4: Event-Driven Ingestion (brief)
 
 **DS 3022, Fall 2026, UVA in Valencia** · 20% of the course grade · individual project
-**Project 4 sessions:** Session 1 (Thu 26 Nov), Session 2 (Mon 30 Nov), Session 3 (Thu 03 Dec). Tue 01 and Wed 02 Dec are for the routes and tests (checkpoint E): Session 3 is only for checking and submitting.
-**Due:** Thursday 03 December 2026, 23:59 · **no interview**: you defend your design in writing, in your README
+**Project 4 sessions:** Session 1 (Thu 26 Nov), Session 2 (Mon 30 Nov), Session 3 (Thu 03 Dec). **Updated Mon 30 Nov: all the work is done in class, nothing between sessions.** From Session 2 the code is given (the code pack, see `CODE_PACK.md`): your graded work is your chaos round, your evidence and your README (see `RUBRIC.md` and `CHECKPOINTS.md`).
+**Due:** Thursday 03 December 2026, before the end of Project 4 Session 3 (in class) · **no interview**: you defend your design in writing, in your README
 
 ## The story
 
@@ -99,23 +99,24 @@ Store and return every `access_time` **in UTC**, as `YYYY-MM-DDTHH:MM:SSZ`. "Day
 ## Minimum requirements
 
 1. **Event-driven.** Events reach DynamoDB only through `on_file()`, triggered by `s3:ObjectCreated` on `.json` objects. A pipeline that reads the bucket in a loop, or writes from `doors.py`, is capped at 60/100.
-2. **Your key design.** P1, P2 and P3 are each answered by a Query or a GetItem on keys you designed, never a Scan (`/files` may Scan its small table). Deployed from your `template.yaml`.
+2. **The key design.** P1, P2 and P3 are each answered by a Query or a GetItem, never a Scan (`/files` may Scan its small table). The code pack gives one design; you explain it, and compare it with your own from Session 1, in design decision 1.
 3. **Valid data only, normalised.** Rules R1 to R6; times in UTC; bad events counted with a reason in `file_log`.
 4. **Idempotent.** Re-uploads, reader retries and repeated events never create duplicates.
 5. **Right errors.** Bad data is recorded and the function returns; an infrastructure error raises (so it is retried and lands in the dead-letter queue). Nothing is lost after `kit/redrive.py --go`.
 6. **The five routes** answer exactly as in the contract (`check_project.py` passes all API checks).
-7. **At least 8 passing tests** (`pytest -q` in `access-events`), including one per rule and one for idempotency.
-8. **README.md** (template in this folder) complete: Data model, Design decisions, Chaos round, API, Tests, Reflection, Acknowledgements.
+7. **Tests.** The 14 given tests pass (`pytest -q` in `access-events`), and you show one failing on purpose (README, Tests).
+8. **Chaos round.** Cards C1 and C4, each with your prediction, your numbers and your explanation (C2, C3, C5, C6: optional).
+9. **README.md** (template in this folder) complete: How to run, Architecture, Data model, design decisions 1, 3, 4 and 5 (2 and 6 optional), Chaos round, API, Tests, Reflection, Acknowledgements.
 
 ## Working alone, together
 
-Same rules as Project 3. This is an **individual** project: your own repository, key design, code and README.
+Same rules as Project 3. This is an **individual** project: your own repository, chaos numbers, evidence and README. The code pack is the same for everyone; name it in Acknowledgements.
 
 - You **may** debug together, compare ideas about keys in general, share tips and explain things to each other.
-- You **may not** share code files, tests or README text, or submit work you cannot explain in writing.
+- You **may not** share README text or chaos-round numbers, or submit work you cannot explain in writing. A README peer test with a classmate (each follows the other's How to run) is welcome.
 - Name everyone who helped you, and any AI assistance (what for, and how you checked it), in **Acknowledgements**. Naming help never costs points; hiding it does.
 
-## How to submit (by 23:59, Thursday 03 December)
+## How to submit (before the end of the class, Thursday 03 December)
 
 1. With the emulator, Lambda and API terminals running: `python kit/check_project.py` prints `READY`.
 2. Fill the **Self** column of `RUBRIC.md`, commit and push.
@@ -126,7 +127,7 @@ Same rules as Project 3. This is an **individual** project: your own repository,
    ```
 4. On the course platform: the link to your `ds3022-events` repository + your completed rubric.
 
-If your repository is private, add the instructor as a collaborator. The grader checks out `dp4-submit`, follows your README (emulator, stack, `local_lambda.py`, `chalice local`), runs `kit/check_project.py` and `pytest`, uploads files with `kit/doors.py`, and reads your code, design decisions and chaos round. Late work is penalised under syllabus §3.4.
+If your repository is private, add the instructor as a collaborator. The grader checks out `dp4-submit`, follows your README (emulator, stack, `local_lambda.py`, `chalice local`), runs `kit/check_project.py` and `pytest`, uploads files with `kit/doors.py`, and reads your design decisions and chaos round. Late work (after the end of the class) is penalised under syllabus §3.4.
 
 ## On real AWS (not required)
 

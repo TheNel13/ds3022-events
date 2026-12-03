@@ -8,12 +8,12 @@
     },
     {
       "Effect": "Allow",
-      "Action": ["TODO: only the DynamoDB actions your code calls on the access table"],
+      "Action": ["dynamodb:BatchWriteItem", "dynamodb:PutItem", "dynamodb:GetItem", "dynamodb:Query"],
       "Resource": "arn:aws:dynamodb:*:*:table/access"
     },
     {
       "Effect": "Allow",
-      "Action": ["TODO: only the DynamoDB actions your code calls on the file_log table"],
+      "Action": ["dynamodb:PutItem", "dynamodb:Scan"],
       "Resource": "arn:aws:dynamodb:*:*:table/file_log"
     },
     {

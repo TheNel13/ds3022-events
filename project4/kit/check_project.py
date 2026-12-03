@@ -28,7 +28,7 @@ import _dp4
 
 README_HEADINGS = ["How to run", "Architecture", "Data model", "Design decisions", "Chaos round",
                    "API", "Tests", "Reflection", "Acknowledgements"]
-SESSIONS = ["Thu 26 Nov", "Mon 30 Nov", "Between sessions", "Thu 03 Dec"]
+SESSIONS = ["Thu 26 Nov", "Mon 30 Nov", "Thu 03 Dec"]   # 2026-11-30: all work in class, no "Between sessions" entry
 MIN_TESTS = 8
 FIELDS = ["event_id", "building_code", "building_door_id", "user_identity", "access_time", "result"]
 

@@ -1,7 +1,5 @@
-# Data Project 4: the resources your pipeline needs, as code (CloudFormation).
-# Deploy with  python kit/stack.py create   (after a key change:  python kit/stack.py recreate)
-#
-
+# Data Project 4, given code (30 Nov): single-table design, three items per event (the walkthrough design).
+# Using your own keys instead? Keep your template.yaml and model.py; describe whichever you submit in README "Data model".
 Parameters:
   BucketName:
     Type: String
@@ -19,14 +17,14 @@ Resources:
       TableName: access
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
-        - AttributeName: pk
+        - AttributeName: PK
           AttributeType: S
-        - AttributeName: sk
+        - AttributeName: SK
           AttributeType: S
       KeySchema:
-        - AttributeName: pk
+        - AttributeName: PK
           KeyType: HASH
-        - AttributeName: sk
+        - AttributeName: SK
           KeyType: RANGE
 
   FileLog:
