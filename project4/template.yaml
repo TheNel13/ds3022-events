@@ -1,11 +1,7 @@
 # Data Project 4: the resources your pipeline needs, as code (CloudFormation).
 # Deploy with  python kit/stack.py create   (after a key change:  python kit/stack.py recreate)
 #
-# TODO (checkpoint A): the 'access' table below still has the starting key from last
-# year's project (event_key + access_time). It cannot answer the three access patterns
-# in BRIEF.md with a Query. Replace AttributeDefinitions and KeySchema with YOUR design.
-# Declare only key attributes. Keep TableName: access (the app and the tests use it),
-# or change it everywhere (.chalice/config.json, policy-dev.json).
+
 Parameters:
   BucketName:
     Type: String
@@ -23,14 +19,14 @@ Resources:
       TableName: access
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
-        - AttributeName: event_key
+        - AttributeName: pk
           AttributeType: S
-        - AttributeName: access_time
+        - AttributeName: sk
           AttributeType: S
       KeySchema:
-        - AttributeName: event_key
+        - AttributeName: pk
           KeyType: HASH
-        - AttributeName: access_time
+        - AttributeName: sk
           KeyType: RANGE
 
   FileLog:
