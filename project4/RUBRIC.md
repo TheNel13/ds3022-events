@@ -40,8 +40,8 @@ weight: 20% of the course grade
 
 | # | Requirement | Pts | Evidence to look for | Self | Score |
 |---|---|---:|---|:--:|:--:|
-| 1.1 | **Stack and trigger**: `kit/stack.py create` deploys `template.yaml`; files reach DynamoDB through `on_file()` | 5 | Grader follows your README | | |
-| 1.2 | **All live checks OK**: 15 of 15 on the grader's run | 15 | `check_project.py` | | |
+| 1.1 | **Stack and trigger**: `kit/stack.py create` deploys `template.yaml`; files reach DynamoDB through `on_file()` | 5 | Grader follows your README | Y | |
+| 1.2 | **All live checks OK**: 15 of 15 on the grader's run | 15 | `check_project.py` | Y | |
 
 **Subtotal: ___ / 20**
 
@@ -51,8 +51,8 @@ weight: 20% of the course grade
 
 | # | Requirement | Pts | Evidence to look for | Self | Score |
 |---|---|---:|---|:--:|:--:|
-| 2.1 | **C1, the same file twice**: prediction, what you did, your numbers before and after, an explanation that names the line of code | 8 | README Chaos round table | | |
-| 2.2 | **C4, broken config, DLQ, redrive**: the same four parts, and the screenshot of the Lambda terminal (errors, `GAVE UP`, the redrive) | 12 | README table, `docs/` | | |
+| 2.1 | **C1, the same file twice**: prediction, what you did, your numbers before and after, an explanation that names the line of code | 8 | README Chaos round table | Y | |
+| 2.2 | **C4, broken config, DLQ, redrive**: the same four parts, and the screenshot of the Lambda terminal (errors, `GAVE UP`, the redrive) | 12 | README table, `docs/` | Y | |
 
 C2, C3, C5 and C6 are optional extra rows (no extra points; they help design decisions 3 and 4).
 
@@ -64,9 +64,9 @@ C2, C3, C5 and C6 are optional extra rows (no extra points; they help design dec
 
 | # | Requirement | Pts | Evidence to look for | Self | Score |
 |---|---|---:|---|:--:|:--:|
-| 3.1 | **Tests pass**: `pytest -q` in `access-events`, 14 passed | 4 | `pytest` | | |
-| 3.2 | **A test that fails on purpose**: which lines you changed, which test failed and its message, and that you restored it | 4 | README Tests section | | |
-| 3.3 | **Check screenshot**: the `check_project.py` output in `docs/`, linked in the README | 2 | `docs/`, README | | |
+| 3.1 | **Tests pass**: `pytest -q` in `access-events`, 14 passed | 4 | `pytest` | Y | |
+| 3.2 | **A test that fails on purpose**: which lines you changed, which test failed and its message, and that you restored it | 4 | README Tests section | Y | |
+| 3.3 | **Check screenshot**: the `check_project.py` output in `docs/`, linked in the README | 2 | `docs/`, README | Y | |
 
 **Subtotal: ___ / 10**
 
@@ -76,12 +76,12 @@ C2, C3, C5 and C6 are optional extra rows (no extra points; they help design dec
 
 | # | Requirement | Pts | Evidence to look for | Self | Score |
 |---|---|---:|---|:--:|:--:|
-| 4.1 | **How to run** works from a fresh clone (self-checked in Session 3) | 6 | Grader follows it | | |
-| 4.2 | **Architecture**: a diagram with the real names, including the error path (retries, DLQ, redrive) | 4 | README / `docs/` | | |
-| 4.3 | **Data model**: the key table for P1, P2, P3 and one example item | 5 | README section | | |
-| 4.4 | **Four design decisions** (numbers as in the README template), each in your own words with your own numbers: **1** keys (compare the given design with yours from Session 1), **3** idempotency, **4** data vs infrastructure errors (one example of each from your chaos round), **5** time and UTC | 20 | README section (5 points each) | | |
-| 4.5 | **API**: one real example call and a shortened response for each of the five routes | 4 | README section | | |
-| 4.6 | **Reflection** (about 150 words) and **Acknowledgements** (help, the given code, AI use and how it was checked) | 6 | README sections | | |
+| 4.1 | **How to run** works from a fresh clone (self-checked in Session 3) | 6 | Grader follows it | Y | |
+| 4.2 | **Architecture**: a diagram with the real names, including the error path (retries, DLQ, redrive) | 4 | README / `docs/` | Y | |
+| 4.3 | **Data model**: the key table for P1, P2, P3 and one example item | 5 | README section | Y | |
+| 4.4 | **Four design decisions** (numbers as in the README template), each in your own words with your own numbers: **1** keys (compare the given design with yours from Session 1), **3** idempotency, **4** data vs infrastructure errors (one example of each from your chaos round), **5** time and UTC | 20 | README section (5 points each) | Y | |
+| 4.5 | **API**: one real example call and a shortened response for each of the five routes | 4 | README section | Y | |
+| 4.6 | **Reflection** (about 150 words) and **Acknowledgements** (help, the given code, AI use and how it was checked) | 6 | README sections | Y | |
 
 Design decisions **2** (hot partitions) and **6** (cost and limits) in the README template are optional: answer them or delete their placeholder lines.
 
@@ -93,7 +93,7 @@ Design decisions **2** (hot partitions) and **6** (cost and limits) in the READM
 
 | # | Requirement | Pts | Evidence to look for | Self | Score |
 |---|---|---:|---|:--:|:--:|
-| 5.1 | Work in `project4/` of `ds3022-events`; no `.env`, `.venv/`, `out/`, caches or Chalice deployments committed; `PROGRESS.md` kept; tag `dp4-submit` | 5 | `git ls-files`; `kit/check_project.py` | | |
+| 5.1 | Work in `project4/` of `ds3022-events`; no `.env`, `.venv/`, `out/`, caches or Chalice deployments committed; `PROGRESS.md` kept; tag `dp4-submit` | 5 | `git ls-files`; `kit/check_project.py` | Y | |
 
 **Subtotal: ___ / 5**
 
